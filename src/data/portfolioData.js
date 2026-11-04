@@ -110,7 +110,7 @@ export const projects = [
       "Google Gemini API Integration",
     ],
     thumbnail: null, // ← Tambahkan URL gambar thumbnail
-    demoUrl: sigmakost.web.id,   // ← Tambahkan URL demo jika ada
+    demoUrl: null,   // ← Tambahkan URL demo jika ada
     repoUrl: null,   // ← Tambahkan URL GitHub jika ada
     featured: true,
     highlight: "AI-Powered • RAG Architecture",
