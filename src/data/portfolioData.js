@@ -37,7 +37,7 @@ export const experiences = [
     company: "Dinas Lingkungan Hidup Kota Tangerang",
     position: "IoT Engineer Intern",
     type: "Internship",
-    period: "2025",
+    period: "September 2025 - Desember 2025",
     location: "Tangerang, Banten, Indonesia",
     description:
       "Magang dalam perancangan dan implementasi sistem manajemen operasional Tempat Pemrosesan Akhir (TPA) terintegrasi IoT untuk digitalisasi penimbangan muatan armada sampah secara real-time.",
@@ -56,7 +56,7 @@ export const experiences = [
     company: "PT. Winnicode Garuda Teknologi",
     position: "Fullstack Developer",
     type: "Professional",
-    period: "September 2025 – Desember 2025",
+    period: "September 2025 – Januari 2026",
     location: "Indonesia",
     description:
       "Berkontribusi dalam pengembangan platform portal berita berbasis web berskala produksi, menangani perancangan antarmuka frontend, backend API, dan manajemen database.",
@@ -74,7 +74,7 @@ export const experiences = [
     company: "PT. Angkasa Pura Indonesia",
     position: "IT Support / Technician Intern",
     type: "Internship",
-    period: "Early 2026",
+    period: "Januari 2026 - Maret 2026",
     location: "Bandara Sultan Thaha (DJB), Jambi",
     description:
       "Praktik kerja lapangan / magang di bidang IT support dan infrastruktur di Bandara Sultan Thaha Jambi, menjaga keandalan operasional sistem informasi dan fasilitas penerbangan kritis.",
@@ -110,7 +110,7 @@ export const projects = [
       "Google Gemini API Integration",
     ],
     thumbnail: null, // ← Tambahkan URL gambar thumbnail
-    demoUrl: null,   // ← Tambahkan URL demo jika ada
+    demoUrl: sigmakost.web.id,   // ← Tambahkan URL demo jika ada
     repoUrl: null,   // ← Tambahkan URL GitHub jika ada
     featured: true,
     highlight: "AI-Powered • RAG Architecture",

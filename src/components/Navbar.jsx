@@ -70,7 +70,7 @@ export default function Navbar() {
               </div>
             </div>
             <span className="logo-text">
-              Faris<span>.</span>
+              Awshaf's Portfolio
             </span>
           </button>
 
