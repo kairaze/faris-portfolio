@@ -1,8 +1,3 @@
-import { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
-
-// Components
-import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -12,62 +7,50 @@ import Skills from './components/Skills';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-
-// Styles
+import { usePortfolioData } from './hooks/usePortfolioData';
 import './styles/global.css';
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    // Simulate loading — wait for fonts + assets
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1800);
-    return () => clearTimeout(timer);
-  }, []);
+  const {
+    experiences,
+    projects,
+    skills,
+    education,
+    timeline,
+    loading,
+    error,
+    source,
+    refetch,
+  } = usePortfolioData();
 
   return (
     <>
-      {/* Loading Screen */}
-      <LoadingScreen isLoading={isLoading} />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      {/* Main Content */}
-      {!isLoading && (
-        <>
-          <Navbar />
+      <Navbar />
 
-          <main>
-            <Hero />
+      <main id="main-content">
+        <Hero
+          projectCount={projects.length}
+          experienceCount={experiences.length}
+          dataSource={source}
+        />
+        <About timeline={timeline} />
+        <Experience experiences={experiences} loading={loading} />
+        <Projects
+          projects={projects}
+          loading={loading}
+          error={error}
+          onRetry={refetch}
+        />
+        <Skills skills={skills} loading={loading} />
+        <Education education={education} />
+        <Contact />
+      </main>
 
-            <section id="about">
-              <About />
-            </section>
-
-            <section id="experience">
-              <Experience />
-            </section>
-
-            <section id="projects">
-              <Projects />
-            </section>
-
-            <section id="skills">
-              <Skills />
-            </section>
-
-            <section id="education">
-              <Education />
-            </section>
-
-            <section id="contact">
-              <Contact />
-            </section>
-          </main>
-
-          <Footer />
-        </>
-      )}
+      <Footer />
     </>
   );
 }

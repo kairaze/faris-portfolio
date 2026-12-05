@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --clr-bg: #0c0d0f;
+  --clr-bg-card: #14161a;
+  --clr-bg-hover: #1b1e24;
+  --clr-surface: #1e2229;
+  --clr-border: #262a33;
+  --clr-border-control: #62697a;
+  --clr-white: #f3f1ec;
+  --clr-white-muted: #a8adb8;
+  --clr-white-dim: #8f95a3;
+  --clr-accent: #d4915d;
+  --clr-accent-light: #e3ac80;
+  --clr-success: #4ade80;
+  --clr-error: #f87171;
+  --font-primary: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-secondary: 'Manrope', -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-primary);
+  background: var(--clr-bg);
+  color: var(--clr-white);
+  line-height: 1.6;
+}
+
+button, input, select, textarea { font-family: inherit; }
+button, select, input[type='checkbox'] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 2px; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+.admin-header {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 16px; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--clr-border);
+}
+
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+
+.tab-btn {
+  min-height: 44px; padding: 0 18px; background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border-control); border-radius: 4px;
+  color: var(--clr-white-muted); font-family: var(--font-secondary); font-size: 13.5px; font-weight: 600;
+}
+.tab-btn.active { background: var(--clr-accent); border-color: var(--clr-accent); color: var(--clr-bg); }
+
+.admin-top-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-bottom: 28px;
+}
+
+.panel {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: 8px; padding: 24px;
+}
+
+.panel-title { font-size: 17px; font-weight: 700; margin-bottom: 16px; color: var(--clr-white); }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-group label { font-family: var(--font-secondary); font-size: 13px; font-weight: 600; color: var(--clr-white); }
+
+.form-control {
+  width: 100%; min-height: 44px; padding: 10px 12px; background: var(--clr-bg);
+  border: 1px solid var(--clr-border-control); border-radius: 4px; color: var(--clr-white); font-size: 14px;
+}
+textarea.form-control { min-height: 96px; resize: vertical; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 18px; border-radius: 4px; border: 1px solid transparent;
+  font-family: var(--font-secondary); font-size: 13.5px; font-weight: 700;
+}
+.btn-primary { background: var(--clr-accent); color: var(--clr-bg); }
+.btn-primary:hover { background: var(--clr-accent-light); }
+.btn-outline { background: transparent; color: var(--clr-white); border-color: var(--clr-border-control); }
+.btn-outline:hover { border-color: var(--clr-accent); color: var(--clr-accent-light); }
+
+.status-banner {
+  padding: 12px 16px; border-radius: 4px; font-size: 14px; margin-bottom: 20px; border: 1px solid;
+}
+.status-banner.success { background: rgba(74, 222, 128, 0.08); border-color: rgba(74, 222, 128, 0.35); color: var(--clr-success); }
+.status-banner.error { background: rgba(248, 113, 113, 0.08); border-color: rgba(248, 113, 113, 0.35); color: var(--clr-error); }
+
+.preview-card {
+  background: var(--clr-bg); border: 1px solid var(--clr-border); border-radius: 8px; padding: 22px;
+}
+.preview-kicker {
+  font-family: var(--font-secondary); font-size: 11.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--clr-accent); margin-bottom: 8px;
+}
+.badge {
+  display: inline-flex; padding: 3px 9px; font-size: 12px; font-weight: 600;
+  background: var(--clr-surface); color: var(--clr-white-muted); border: 1px solid var(--clr-border); border-radius: 4px;
+}
+
+.admin-list { display: flex; flex-direction: column; gap: 10px; }
+.admin-item {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding: 14px 16px; background: var(--clr-bg); border: 1px solid var(--clr-border); border-radius: 6px;
+}
+
+@media (max-width: 860px) {
+  .admin-top-grid { grid-template-columns: 1fr; }
+}

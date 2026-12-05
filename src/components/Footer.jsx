@@ -13,7 +13,8 @@ const NAV_LINKS = [
 export default function Footer() {
   const year = new Date().getFullYear();
 
-  const handleNavClick = (href) => {
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -22,18 +23,14 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-simple">
-          <div className="footer-brand">
-            <span className="footer-name">{personalInfo.name}</span>
-            <span className="footer-tagline">{personalInfo.subtitle}</span>
+          <div>
+            <div className="footer-name">{personalInfo.name}</div>
+            <div className="footer-tagline">{personalInfo.subtitle}</div>
           </div>
 
           <nav className="footer-links" aria-label="Footer navigation">
             {NAV_LINKS.map(({ label, href }) => (
-              <a
-                key={href}
-                href={href}
-                onClick={(e) => { e.preventDefault(); handleNavClick(href); }}
-              >
+              <a key={href} href={href} onClick={(e) => handleNavClick(e, href)}>
                 {label}
               </a>
             ))}
@@ -41,12 +38,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom-simple">
-          <p className="footer-credit">
-            © {year} {personalInfo.name}. All rights reserved.
-          </p>
-          <span style={{ fontSize: '12px', color: 'var(--clr-white-dim)', fontFamily: 'var(--font-secondary)', opacity: 0.6 }}>
-            Tangerang, Indonesia
-          </span>
+          <p>© {year} {personalInfo.name}. All rights reserved.</p>
+          <span>Depok / Jakarta, Indonesia</span>
         </div>
       </div>
     </footer>
